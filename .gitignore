@@ -1,0 +1,16 @@
+# Node
+node_modules/
+
+# Electron
+dist/
+build/
+out/
+
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+
+# OS
+.DS_Store

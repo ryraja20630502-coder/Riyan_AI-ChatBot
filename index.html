@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riyan AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated background particles */
+    .bg-animation {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(0, 255, 213, 0.1);
+      border-radius: 50%;
+      animation: float 15s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.3;
+      }
+      90% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    /* Main container */
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px;
+      max-width: 600px;
+    }
+
+    /* Logo/Icon */
+    .ai-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #00ffd5 0%, #00b8a9 100%);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      box-shadow: 0 20px 60px rgba(0, 255, 213, 0.3);
+      animation: pulse 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .ai-icon::before {
+      content: '';
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border: 2px solid rgba(0, 255, 213, 0.3);
+      border-radius: 35px;
+      animation: rotate 8s linear infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 20px 60px rgba(0, 255, 213, 0.3);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 20px 80px rgba(0, 255, 213, 0.5);
+      }
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Title */
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #00ffd5 0%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    /* Status indicator */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 255, 213, 0.1);
+      padding: 12px 24px;
+      border-radius: 25px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(0, 255, 213, 0.3);
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      background: #00ffd5;
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+      box-shadow: 0 0 20px rgba(0, 255, 213, 0.8);
+    }
+
+    @keyframes blink {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .status-text {
+      font-size: 16px;
+      color: #00ffd5;
+      font-weight: 600;
+    }
+
+    /* Main button */
+    .ai-button {
+      padding: 20px 50px;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #00ffd5 0%, #00b8a9 100%);
+      border: none;
+      cursor: pointer;
+      color: #0f2027;
+      box-shadow: 0 10px 40px rgba(0, 255, 213, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 1px;
+    }
+
+    .ai-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .ai-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .ai-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 50px rgba(0, 255, 213, 0.6);
+    }
+
+    .ai-button:active {
+      transform: translateY(-1px);
+    }
+
+    .ai-button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Wave animation */
+    .wave-container {
+      margin-top: 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      height: 20px;
+      background: linear-gradient(180deg, #00ffd5 0%, #00b8a9 100%);
+      border-radius: 2px;
+      animation: wave 1s ease-in-out infinite;
+    }
+
+    .wave-bar:nth-child(1) { animation-delay: 0s; }
+    .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+    .wave-bar:nth-child(6) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(7) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(8) { animation-delay: 0.1s; }
+
+    @keyframes wave {
+      0%, 100% {
+        height: 20px;
+      }
+      50% {
+        height: 50px;
+      }
+    }
+
+    /* Features */
+    .features {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature:hover {
+      background: rgba(0, 255, 213, 0.1);
+      border-color: rgba(0, 255, 213, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 36px;
+      }
+      
+      .ai-icon {
+        width: 100px;
+        height: 100px;
+        font-size: 50px;
+      }
+      
+      .ai-button {
+        padding: 18px 40px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="bg-animation" id="particles"></div>
+
+  <!-- Main container -->
+  <div class="container">
+    <!-- AI Icon -->
+    <div class="ai-icon">
+      🎙️
+    </div>
+
+    <!-- Title -->
+    <h1>Riyan AI</h1>
+    
+    <!-- Subtitle -->
+    <p class="subtitle">Your Intelligent Voice Assistant</p>
+
+    <!-- Status -->
+    <div class="status">
+      <div class="status-dot"></div>
+      <span class="status-text">System Active</span>
+    </div>
+
+    <!-- Main button -->
+    <button class="ai-button">
+      <span>🎙 Start Listening</span>
+    </button>
+
+    <!-- Wave animation -->
+    <div class="wave-container">
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Fast Response</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">Smart AI</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Secure</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate background particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 15; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.width = Math.random() * 100 + 50 + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    // Button interaction
+    const button = document.querySelector('.ai-button');
+    button.addEventListener('click', function() {
+      const statusText = document.querySelector('.status-text');
+      if (statusText.textContent === 'System Active') {
+        statusText.textContent = 'Listening...';
+        button.querySelector('span').textContent = '⏹ Stop Listening';
+      } else {
+        statusText.textContent = 'System Active';
+        button.querySelector('span').textContent = '🎙 Start Listening';
+      }
+    });
+  </script>
+</body>
+</html>
